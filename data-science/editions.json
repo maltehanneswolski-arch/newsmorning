@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-01",
+  "path": "editions/2026-12-01.html",
+  "title": "Daily AI Briefing: The labs ask for a speed limit on self-improving AI (12.01)",
+  "display_title": "The labs ask for a speed limit on self-improving AI",
+  "sections": 7,
+  "packet_generated_at": "2026-12-01T08:17:56.897634+01:00"
+ },
+ {
   "date": "2026-11-27",
   "path": "editions/2026-11-27.html",
   "title": "Daily AI Briefing: The chip rule moves from servers to bank loans (11.27)",
