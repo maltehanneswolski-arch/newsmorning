@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-02",
+  "path": "editions/2026-12-02.html",
+  "title": "Daily AI Briefing: AI attack tools move from the test range into government networks (12.02)",
+  "display_title": "AI attack tools move from the test range into government networks",
+  "sections": 7,
+  "packet_generated_at": "2026-12-02T08:20:56.628163+01:00"
+ },
+ {
   "date": "2026-12-01",
   "path": "editions/2026-12-01.html",
   "title": "Daily AI Briefing: The labs ask for a speed limit on self-improving AI (12.01)",
