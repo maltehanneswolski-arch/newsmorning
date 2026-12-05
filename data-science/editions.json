@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-05",
+  "path": "editions/2026-12-05.html",
+  "title": "Daily AI Briefing: Anthropic makes the case against compute caps (12.05)",
+  "display_title": "Anthropic makes the case against compute caps",
+  "sections": 7,
+  "packet_generated_at": "2026-12-05T08:14:29.808230+01:00"
+ },
+ {
   "date": "2026-12-04",
   "path": "editions/2026-12-04.html",
   "title": "Daily AI Briefing: An American encryption alarm leaves Europe catching up (12.04)",
