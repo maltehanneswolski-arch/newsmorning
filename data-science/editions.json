@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-06",
+  "path": "editions/2026-12-06.html",
+  "title": "Daily AI Briefing: Frontier models start finding the cracks in internet security (12.06)",
+  "display_title": "Frontier models start finding the cracks in internet security",
+  "sections": 7,
+  "packet_generated_at": "2026-12-06T08:07:04.647213+01:00"
+ },
+ {
   "date": "2026-12-05",
   "path": "editions/2026-12-05.html",
   "title": "Daily AI Briefing: Anthropic makes the case against compute caps (12.05)",
