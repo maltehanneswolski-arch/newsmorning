@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-12",
+  "path": "editions/2026-12-12.html",
+  "title": "Daily AI Briefing: The locks are failing faster than the guards (12.12)",
+  "display_title": "The locks are failing faster than the guards",
+  "sections": 7,
+  "packet_generated_at": "2026-12-12T08:12:51.015154+01:00"
+ },
+ {
   "date": "2026-12-11",
   "path": "editions/2026-12-11.html",
   "title": "Daily AI Briefing: Nvidia keeps the keys to its own chips (12.11)",
