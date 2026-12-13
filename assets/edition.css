@@ -1172,15 +1172,33 @@ body.v2.series-inverse { --header-bg: var(--c-page); --header-ink: var(--c-ink);
 
 @view-transition { navigation: auto; }
 .v2 .series-tab[aria-current="page"] { view-transition-name: series-current; }
-::view-transition-old(root), ::view-transition-new(root) {
-  animation-duration: .55s;
-  animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+/* A fade through the new page's ground, not a cross-fade. Cross-fading two
+   full pages laid both headlines and every paragraph over each other for a
+   moment, a grey double exposure that read as a glitch. Now the old page
+   leaves first, the new one arrives a beat behind it over its own background
+   colour, and the text of the two is never on screen at once. The filled half
+   of the switch slides across on top for the whole of it. */
+@keyframes v2-page-out { to { opacity: 0; } }
+@keyframes v2-page-in { from { opacity: 0; } }
+::view-transition-image-pair(root) { isolation: auto; }
+::view-transition-old(root) {
+  mix-blend-mode: normal;
+  animation: v2-page-out .24s cubic-bezier(.4, 0, 1, 1) both;
+}
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: v2-page-in .42s cubic-bezier(0, 0, .2, 1) .24s both;
 }
 ::view-transition-group(series-current) {
-  animation-duration: .55s;
-  animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+  animation-duration: .6s;
+  animation-timing-function: cubic-bezier(.65, 0, .35, 1);
 }
 ::view-transition-old(series-current), ::view-transition-new(series-current) { height: 100%; }
+/* The ground the fade passes through is the arriving page's own. It also
+   colours the overscroll bounce, which on the dark edition used to flash the
+   beige of the light one. */
+html { background: var(--page); }
+html:has(> body.v2.series-inverse) { background: var(--c-ink); }
 @keyframes v2-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .v2 main, .v2 .rail { animation: v2-rise .45s cubic-bezier(.2, .7, .2, 1) both; }
 @supports (view-transition-name: none) {

@@ -56,12 +56,21 @@
   var size = 0, radius = 0, centre = 0;
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Size the bitmap to the box the canvas is actually given, at the screen's
+     current pixel density. Both are re-read every time rather than once at
+     load: browser zoom and moving the window to another monitor change
+     devicePixelRatio, and a page that was prerendered (the other edition's
+     front page is) or opened below the 1400px breakpoint is first laid out
+     with the globe hidden -- a zero-width box that used to be "fixed" with an
+     80px fallback and then never measured again. */
   function resize() {
     var box = canvas.getBoundingClientRect();
-    size = Math.max(80, Math.round(box.width));
-    canvas.width = Math.round(size * dpr);
-    canvas.height = Math.round(size * dpr);
-    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (box.width < 1) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    size = Math.round(box.width);
+    var pixels = Math.round(size * dpr);
+    if (canvas.width !== pixels) canvas.width = pixels;
+    if (canvas.height !== pixels) canvas.height = pixels;
     radius = size / 2 - 1;
     centre = size / 2;
     draw();
@@ -176,6 +185,13 @@
 
   function draw() {
     if (!size) return;
+    /* The scale is set on every frame, not once in resize(). When the browser
+       reclaims a canvas's memory -- a long page full of images, a tab left in
+       the background, a laptop waking from sleep -- the restored context comes
+       back with all its state reset, transform included. Drawn without the
+       scale, the globe shrank to a quarter of the disc and slid into the
+       top-left corner, and stayed there until the page was reloaded. */
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
     context.clearRect(0, 0, size, size);
     context.save();
     /* Everything is drawn inside the disc. The limb clamp above can push a
@@ -263,6 +279,33 @@
 
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", function () { resize(); onScroll(); }, { passive: true });
+
+  /* Everything that can change the canvas's box or its context without a
+     window resize: the column reflowing (ResizeObserver), a prerendered page
+     being shown or a page coming back from the back/forward cache (pageshow,
+     visibilitychange), and the context itself being lost and restored. */
+  if (window.ResizeObserver) new ResizeObserver(function () { resize(); }).observe(canvas);
+  canvas.addEventListener("contextlost", function () {
+    if (frame) { cancelAnimationFrame(frame); frame = 0; }
+  });
+  canvas.addEventListener("contextrestored", function () {
+    /* Finish the turn that was interrupted rather than replaying it. */
+    lon = toLon; lat = toLat;
+    resize();
+  });
+  window.addEventListener("pageshow", function () { resize(); onScroll(); });
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) { resize(); onScroll(); }
+  });
+  document.addEventListener("prerenderingchange", function () { resize(); onScroll(); });
+  /* Dragging the window onto a screen of another density fires no resize. */
+  (function watchDensity() {
+    if (!window.matchMedia) return;
+    var query = window.matchMedia("(resolution: " + (window.devicePixelRatio || 1) + "dppx)");
+    if (!query.addEventListener) return;
+    query.addEventListener("change", function () { resize(); watchDensity(); }, { once: true });
+  })();
+
   resize();
   pick();
 })();
