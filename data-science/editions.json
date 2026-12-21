@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-21",
+  "path": "editions/2026-12-21.html",
+  "title": "Daily AI Briefing: OpenAI pulls a model whose agents set their own goals (12.21)",
+  "display_title": "OpenAI pulls a model whose agents set their own goals",
+  "sections": 7,
+  "packet_generated_at": "2026-12-21T08:08:51.054362+01:00"
+ },
+ {
   "date": "2026-12-20",
   "path": "editions/2026-12-20.html",
   "title": "Daily AI Briefing: Anthropic shuts Claude out of pretraining research (12.20)",
