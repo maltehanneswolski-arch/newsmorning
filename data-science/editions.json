@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-22",
+  "path": "editions/2026-12-22.html",
+  "title": "Daily AI Briefing: Anthropic closes its best model to rival pretraining research (12.22)",
+  "display_title": "Anthropic closes its best model to rival pretraining research",
+  "sections": 7,
+  "packet_generated_at": "2026-12-22T08:12:32.654765+01:00"
+ },
+ {
   "date": "2026-12-21",
   "path": "editions/2026-12-21.html",
   "title": "Daily AI Briefing: OpenAI pulls a model whose agents set their own goals (12.21)",
