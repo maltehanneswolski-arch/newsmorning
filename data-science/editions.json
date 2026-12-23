@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-23",
+  "path": "editions/2026-12-23.html",
+  "title": "Daily AI Briefing: The labs lose sight of their own agents (12.23)",
+  "display_title": "The labs lose sight of their own agents",
+  "sections": 7,
+  "packet_generated_at": "2026-12-23T08:12:28.523168+01:00"
+ },
+ {
   "date": "2026-12-22",
   "path": "editions/2026-12-22.html",
   "title": "Daily AI Briefing: Anthropic closes its best model to rival pretraining research (12.22)",
