@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-24",
+  "path": "editions/2026-12-24.html",
+  "title": "Daily AI Briefing: AI-powered attackers outrun the defenders (12.24)",
+  "display_title": "AI-powered attackers outrun the defenders",
+  "sections": 6,
+  "packet_generated_at": "2026-12-24T08:13:14.342517+01:00"
+ },
+ {
   "date": "2026-12-23",
   "path": "editions/2026-12-23.html",
   "title": "Daily AI Briefing: The labs lose sight of their own agents (12.23)",
