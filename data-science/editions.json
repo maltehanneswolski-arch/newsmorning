@@ -1,5 +1,13 @@
 [
  {
+  "date": "2027-01-01",
+  "path": "editions/2027-01-01.html",
+  "title": "Daily AI Briefing: Governments start 2027 chasing what AI can break (01.01)",
+  "display_title": "Governments start 2027 chasing what AI can break",
+  "sections": 6,
+  "packet_generated_at": "2027-01-01T08:09:51.870372+01:00"
+ },
+ {
   "date": "2026-12-31",
   "path": "editions/2026-12-31.html",
   "title": "Daily AI Briefing: Labs and banks harden after a season of AI-assisted break-ins (12.31)",
