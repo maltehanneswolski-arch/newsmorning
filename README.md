@@ -31,3 +31,11 @@ Everything except this file is written by `scripts/publish-site.sh` in the
 private automation repository, which runs after the digest is rendered and the
 art is published. Editions are never deleted or rewritten; publishing the same
 day again replaces that day's page and leaves the rest alone.
+
+## Offline
+
+`sw.js`, `manifest.webmanifest` and `assets/offline.js` make the site an
+installable app that keeps every edition and its pictures in the browser,
+newest first, under a 450 MB ceiling. Older days are evicted once it is full.
+These three files are hand-maintained here. Every generated page loads
+`assets/offline.js`, which registers the worker.
